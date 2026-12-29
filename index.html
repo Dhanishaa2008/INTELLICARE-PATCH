@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IntelliCare Patch | Monitoring Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">+</span><div><strong>IntelliCare</strong><small>PATCH · RESEARCH MONITOR</small></div></div>
+  <div class="live"><span class="pulse"></span><span id="connection">Connecting…</span></div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div><p class="eyebrow">WEARABLE HEALTH RESEARCH CONCEPT</p><h1>Physiological<br><em>Monitoring</em></h1>
+      <p class="sub">A connected prototype interface for observing multiple physiological signals.</p></div>
+    <div class="hero-side"><span class="mini-label">SYSTEM MODE</span><strong id="mode">DEMO SIMULATION</strong><span class="mini-label">MI​​RNA LAYER</span><strong class="future">FUTURE RESEARCH</strong></div>
+  </section>
+  <section class="notice"><strong>Research prototype:</strong> Values are simulated unless sent by a device. The miRNA sensing layer is not implemented. This dashboard is not intended for diagnosis or treatment.</section>
+  <section class="section-head"><div><p class="eyebrow">LIVE OVERVIEW</p><h2>Vital parameters</h2></div><span id="updated">Waiting for readings</span></section>
+  <section class="metrics">
+    <article class="metric"><div class="metric-top"><span>Heart rate</span><span class="metric-icon">♥</span></div><strong><span id="hr">--</span><small> bpm</small></strong><p>Pulse rate estimate</p></article>
+    <article class="metric"><div class="metric-top"><span>Oxygen saturation</span><span class="metric-icon">◉</span></div><strong><span id="spo2">--</span><small> %</small></strong><p>SpO₂ estimate</p></article>
+    <article class="metric"><div class="metric-top"><span>Temperature</span><span class="metric-icon">℃</span></div><strong><span id="temp">--</span><small> °C</small></strong><p>Sensor temperature</p></article>
+    <article class="metric"><div class="metric-top"><span>ECG signal</span><span class="metric-icon">⌁</span></div><strong><span id="ecg">--</span><small> ADC</small></strong><p>Raw illustrative signal</p></article>
+  </section>
+  <section class="lower">
+    <article class="panel signal-panel"><div class="panel-head"><div><p class="eyebrow">SIGNAL VIEW</p><h2>ECG-style trace</h2></div><span class="tag">LIVE SAMPLE</span></div><canvas id="chart" width="900" height="230" aria-label="ECG style signal chart"></canvas><p class="hint">Illustrative waveform only. It is not a clinical ECG.</p></article>
+    <article class="panel status-panel"><p class="eyebrow">EDGE ANALYSIS</p><h2>Monitoring indicator</h2><div id="status" class="status">Waiting for data</div><p id="statusText">The example rule engine will evaluate each received sample.</p><div class="divider"></div><p class="eyebrow">PROCESSING PIPELINE</p><ol class="pipeline"><li>Sensor data acquisition</li><li>Basic input validation</li><li>Example pattern checks</li><li>Dashboard update and logging</li></ol></article>
+  </section>
+  <section class="actions"><div><h2>Prototype controls</h2><p>Use simulation or connect a device to the local API.</p></div><div class="buttons"><button id="toggle">Pause demo</button><a class="button secondary" href="/api/export">Download CSV</a></div></section>
+  <footer>TEAM INTELLICARE <span>·</span> EDUCATIONAL RESEARCH PROTOTYPE</footer>
+</main>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body></html>
